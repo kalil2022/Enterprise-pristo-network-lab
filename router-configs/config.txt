@@ -1,0 +1,115 @@
+Configuration file
+VPC configuration
+Here a sample of ip configuration for a vpc:
+Sales 1 :
+ip ip address mask address default gateway
+Let’s apply this :
+Sales 1 :
+ip 192.168.100.10 255.255.255.0 192.168.100.1
+
+Sales 2 :
+ip 192.168.100.12 255.255.255.0 192.168.100.1
+
+Sales 3 :
+ip 172.16.100.11 255.255.255.0 172.16.100.1
+
+Sales 4:
+ip 172.16.100.12 255.255.255.0 172.16.100.1
+
+CustomerS1 :
+ip 10.10.10.10 255.255.255.0 10.10.10.1
+
+CustomerS2 :
+ip 10.10.10.12 255.255.255.0 10.10.10.2
+
+
+
+
+
+
+
+
+Router configuration 
+
+Router 1:
+
+enable
+configure terminal
+interface f0/1
+ ip address 192.168.100.1 255.255.255.0
+ no shutdown
+interface f0/0
+ ip address 10.10.10.1 255.255.255.0
+ no shutdown
+interface s1/0
+ ip address 192.168.6.1 255.255.255.0
+ no shutdown
+interface s2/0
+ ip address 10.10.11.1 255.255.255.0
+ no shutdown
+
+Router 2:
+enable
+configure terminal
+interface f0/1
+ ip address 172.16.100.1 255.255.255.0
+ no shutdown
+interface f0/0
+ ip address 10.10.10.2 255.255.255.0
+ no shutdown
+interface s1/1
+ ip address 192.168.6.2 255.255.255.0
+ no shutdown
+interface s1/2
+ ip address 172.16.1.1 255.255.255.0
+ no shutdown
+Router 3 :
+
+enable
+configure terminal
+interface s1/1
+ ip address 10.10.11.2 255.255.255.0
+ no shutdown
+interface s1/2
+ ip address 172.16.1.2 255.255.255.0
+ no shutdown
+interface f0/1
+ ip address 200.100.50.1 255.255.255.0
+ no shutdown
+
+Routing Configuration
+Router 1:
+enable
+config terminal
+ip route 10.10.10.0 255.255.255.0 192.168.6.2      
+ip route 172.16.100.0 255.255.255.0 192.168.6.2   
+ ip route 0.0.0.0 0.0.0.0 10.10.11.2   
+end
+write memory
+
+
+
+
+
+Router 2:
+enable
+config terminal
+ ip  route 192.168.100.0 255.255.255.0 192.168.6.1
+ ip route 0.0.0.0 0.0.0.0 172.16.1.2
+end
+write memory
+
+
+Router 3:
+enable
+config terminal
+ip route 192.168.100.0 255.255.255.0 10.10.11.1
+ip route 172.16.100.0 255.255.255.0 172.16.1.1
+ip route 10.10.10.0 255.255.255.0 10.10.11.1
+ip route 0.0.0.0 0.0.0.0 200.100.50.1
+end
+write memory
+
+
+
+
